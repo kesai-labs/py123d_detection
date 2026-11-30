@@ -48,10 +48,6 @@ py123det-viz frame .../predictions.jsonl -o frames/ --experiment nuscenes_av2_wo
 
 ![The front camera and the bird's eye view of one frame](../images/viz-frame.png)
 
-The camera panel says what the model was looking at, the bird's eye panel where it put the box. A
-miss you can see in the image and a miss hidden behind a truck score the same and look nothing
-alike here.
-
 `--camera` picks another camera of the rig. 0, the default, is the front one in every rig.
 
 ## On every camera image
@@ -64,12 +60,9 @@ py123det-viz cameras .../predictions.jsonl -o frames/ --experiment nuscenes_av2_
 
 Use this instead of `frame` when the interesting object is not in front.
 
-Both camera modes need the 123D logs the run was scored on, because the file holds boxes and not
-pixels. `--experiment` composes the same dataset the evaluation used, so the frames line up with
-the ones that were scored, and `-O` passes any further Hydra override through. Reach an experiment
-outside the package with `-O 'hydra.searchpath=[file:///path/to/conf]'`, and rebuild the exact
-frames with `-O 'data.val=[...]'`. A frame the dataset does not hold, or one its own filters reject
-when rebuilt, is named and skipped rather than drawn on whichever frame is served in its place.
+These need the 123D logs too, since the file holds boxes and not pixels. `--experiment` says
+which dataset to take them from. For a config that does not live in the package, point Hydra at it
+with `-O 'hydra.searchpath=[file:///path/to/conf]'`.
 
 An edge is drawn only where both of its corners project in front of the camera and inside the
 frame, so a box leaving the view comes out partly drawn.
@@ -80,23 +73,24 @@ frame, so a box leaving the view comes out partly drawn.
 py123det-view work_dirs/petr_nuscenes_10cls/eval/nuscenes/predictions.jsonl --split nuscenes_val
 ```
 
-Opens py123d's Viser viewer with its lidar, map, camera frustums, log detections and playback, and
-adds the model's boxes for the frame on screen, a score slider, and an optional overlay of the
-run's filtered ground truth. Serve it on `localhost` and reach it through an SSH tunnel when the
-data is on a cluster. `--host 0.0.0.0` opens it to the network instead.
+![The viewer playing a nuScenes scene](../images/viz-viewer.gif)
 
-`PredictionsElement` extends py123d's viewer through its `_build_elements` hook rather than
-replacing it, so the rest of the picture stays py123d's.
+The blue wireframes are the model's boxes. The rest is py123d's viewer, and the controls for ours
+are under Predictions in the panel.
 
-Frame numbering is the thing to get right. A token is `<scene uuid>:<iteration>`, and the iteration
-counts frames of the scene as the evaluation built it, so a run scored at `frame_stride=12`
-numbered every twelfth frame 0, 1, 2. Pass the same `--frame-stride` the run used, or frame 1's
-boxes land on the log's second frame. Scenes are looked up by the uuid in each token and a missing
-one is reported.
+| | |
+| --- | --- |
+| `--split` | 123D split to find the logs in, `nuscenes_val` here. Repeatable. Without it every split under the data root is searched, which is slower. |
+| `--data-root` | 123D root holding `logs/`, default `$PY123D_DATA_ROOT`. |
+| `--frame-stride` | the stride the run was *evaluated* with, which is what its frame numbers mean. Default is every frame, and a mismatch puts the boxes on the wrong ones. |
+| `--score-threshold` | where the score slider starts, default 0.3. |
+| `--ground-truth` | draw the run's filtered ground truth as well. |
+| `--max-scenes` | open at most this many logs. |
+| `--dataset` | only frames of one dataset. |
+| `--host`, `--port` | default `localhost:8080`. |
 
-Viser renders in a browser, so screenshots have to come from one. `tools/capture_viewer.py` starts
-the viewer, waits for you to open it and frame the scene, then takes one shot with the ground truth
-overlay off and one with it on.
+`tools/capture_viewer.py` takes the same arguments and writes two PNGs, one with the ground truth
+overlay and one without, so a pair can be compared:
 
 ```bash
 python tools/capture_viewer.py .../predictions.jsonl --split nuscenes_val -o docs/images
