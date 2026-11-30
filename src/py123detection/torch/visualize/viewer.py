@@ -39,11 +39,13 @@ from py123detection.torch.visualize.py123d_interop import wireframe
 
 logger = logging.getLogger(__name__)
 
-#: Predictions, in the same red the still renderers use.
-PREDICTION_COLOUR = (214, 39, 40)
+#: Predictions, dodgerblue, the colour the still renderers give them.
+PREDICTION_COLOUR = (30, 144, 255)
 
 #: Ground truth as this package filtered it, which is not always what the scene itself shows.
-TRUTH_COLOUR = (90, 90, 90)
+#: Darkorange, again as in the still renderers. The grey this used to be read as nothing against
+#: the viewer's dark scene, so the overlay looked broken rather than empty.
+TRUTH_COLOUR = (255, 140, 0)
 
 
 class PredictionsElement(ViewerElement):
