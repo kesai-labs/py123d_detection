@@ -3,7 +3,7 @@
 provenance test.
 
 Written straight from the raw AV2 feather tables and JPEG directories, independently of py123d
-and py123detection, so that ``raw AV2 -> pkl`` can be diffed against ``raw AV2 -> 123D -> pkl``
+and py123d_detection, so that ``raw AV2 -> pkl`` can be diffed against ``raw AV2 -> 123D -> pkl``
 with ``tools/compare_infos.py``. No mmdetection3d converter exists for AV2 (mmdet3d 0.17, PETR
 and CoIn3D have none); the closest precedent is Far3D's ``create_av2_infos.py``, whose
 conventions this follows where they exist (all cameras via the av2-api synchronization rule,
@@ -27,7 +27,7 @@ Conventions (each one is also what the 123D export is configured to produce):
   sweep -> ego -> global -> ego' -> lidar chain as mmdetection3d.
 * **Classes**: CoIn3D's three classes with nuScenes spelling (``car`` / ``pedestrian`` /
   ``motorcycle``); riders, wheelchairs, strollers, animals, signs, cones and bollards are
-  dropped — see ``CATEGORY_TO_CLASS`` and ``py123detection.core.taxonomy.COIN3D_3CLS``.
+  dropped — see ``CATEGORY_TO_CLASS`` and ``py123d_detection.core.taxonomy.COIN3D_3CLS``.
 * **Velocity**: AV2 annotates none. Derived per box as the central difference of the global
   box centre over the neighbouring 10 Hz annotations of the same ``track_uuid`` (one-sided at
   track ends, zero without a neighbour within ``--velocity-max-dt``), rotated into the ego frame
@@ -422,7 +422,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     metadata = {
         "version": args.version,
-        "converter": "py123detection/tools/reference_av2_converter.py",
+        "converter": "py123d_detection/tools/reference_av2_converter.py",
         "taxonomy": "coin3d_3cls",
         "class_names": list(CLASS_NAMES),
         "camera_order": list(CAMERAS),

@@ -20,7 +20,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from py123detection.core.visibility import (
+from py123d_detection.core.visibility import (
     FULL_COVERAGE_DEG,
     MIN_DEPTH_M,
     CameraView,

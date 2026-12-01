@@ -23,21 +23,21 @@ matplotlib.use("Agg")  # no display on a runner, and none wanted
 #: Needs the torch extra; see the `torch` marker in pyproject.toml.
 pytestmark = pytest.mark.torch
 
-from py123detection.torch.evaluate import to_global  # noqa: E402
-from py123detection.torch.predictions import FramePrediction, PredictionWriter  # noqa: E402
-from py123detection.torch.visualize.bev import (  # noqa: E402
+from py123d_detection.torch.evaluate import to_global  # noqa: E402
+from py123d_detection.torch.predictions import FramePrediction, PredictionWriter  # noqa: E402
+from py123d_detection.torch.visualize.bev import (  # noqa: E402
     TRUTH_COLOUR,
     render_bev,
     save_bev,
 )
-from py123detection.torch.visualize.boxes import EDGES, corners, footprints, to_ego  # noqa: E402
-from py123detection.torch.visualize.cameras import (  # noqa: E402
+from py123d_detection.torch.visualize.boxes import EDGES, corners, footprints, to_ego  # noqa: E402
+from py123d_detection.torch.visualize.cameras import (  # noqa: E402
     draw_boxes,
     project_corners,
     render_camera,
     tile,
 )
-from py123detection.torch.visualize.cli import main  # noqa: E402
+from py123d_detection.torch.visualize.cli import main  # noqa: E402
 
 SEED = 20261109
 CLASS_NAMES = ["vehicle", "pedestrian", "bicycle"]
@@ -393,7 +393,7 @@ class TestFrame:
         return boxes
 
     def render(self, **kwargs):
-        from py123detection.torch.visualize.frame import render_frame
+        from py123d_detection.torch.visualize.frame import render_frame
 
         image = np.zeros((480, 640, 3), dtype=np.uint8)
         return render_frame(image, self.pinhole(), frame(), self.ahead(), **kwargs)
@@ -418,7 +418,7 @@ class TestFrame:
 
     def test_a_prediction_count_that_cannot_match_the_scores_is_refused(self):
         """The two panels take the same boxes in two frames; a mismatch would mislabel them."""
-        from py123detection.torch.visualize.frame import render_frame
+        from py123d_detection.torch.visualize.frame import render_frame
 
         with pytest.raises(ValueError, match="same boxes in two frames"):
             render_frame(np.zeros((480, 640, 3), np.uint8), self.pinhole(), frame(), self.ahead(2))
@@ -426,7 +426,7 @@ class TestFrame:
     def test_saving_leaves_no_open_figure(self, tmp_path):
         import matplotlib.pyplot as plt
 
-        from py123detection.torch.visualize.frame import save_frame
+        from py123d_detection.torch.visualize.frame import save_frame
 
         before = len(plt.get_fignums())
         target = tmp_path / "frame.png"

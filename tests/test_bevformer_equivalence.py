@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from freeze_bevformer_golden import CAMERA_EMBEDDINGS  # noqa: E402
 from freeze_model_golden import SEED, SHAPE, fixed_batch, summarise_tensor  # noqa: E402
 
-from py123detection.torch.models import BEVFormer  # noqa: E402
+from py123d_detection.torch.models import BEVFormer  # noqa: E402
 
 FIXTURE = Path(__file__).parent / "golden" / "bevformer_golden.json"
 
@@ -155,7 +155,7 @@ def test_the_dropped_camera_embedding_is_rejected() -> None:
     An unknown mode has to fail loudly: silently returning no embedding would train a model that
     quietly differs from the one that was asked for.
     """
-    from py123detection.torch.models.bevformer.camera_embedding import build_camera_embedding
+    from py123d_detection.torch.models.bevformer.camera_embedding import build_camera_embedding
 
     with pytest.raises(ValueError, match="petr"):
         build_camera_embedding("petr", embed_dims=256, num_cameras=6)

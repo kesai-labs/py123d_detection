@@ -1,7 +1,7 @@
 """Unit tests for combining a rider with the vehicle they are on.
 
 Argoverse 2 and KITTI-360 annotate a cyclist as two boxes; nuScenes and Waymo annotate one. A
-:class:`~py123detection.core.taxonomy.MergeRule` makes both look the same to a model, and these
+:class:`~py123d_detection.core.taxonomy.MergeRule` makes both look the same to a model, and these
 tests pin the four outcomes a rule has to get right: a pair merges, a lone rider disappears, a
 lone vehicle is kept or dropped as configured, and two cyclists side by side do not cross over.
 """
@@ -11,8 +11,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from py123detection.core.annotations import DetectionRecord, apply_merge_rules
-from py123detection.core.taxonomy import MergeRule, Taxonomy
+from py123d_detection.core.annotations import DetectionRecord, apply_merge_rules
+from py123d_detection.core.taxonomy import MergeRule, Taxonomy
 
 CYCLIST = Taxonomy(
     name="test_cyclist",

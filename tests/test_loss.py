@@ -21,8 +21,8 @@ pytest.importorskip("torchvision")
 #: Needs the torch extra; see the `torch` marker in pyproject.toml.
 pytestmark = pytest.mark.torch
 
-from py123detection.torch.models.common.loss import HungarianMatcher, SetCriterion  # noqa: E402
-from py123detection.torch.models.common.util import normalize_bbox  # noqa: E402
+from py123d_detection.torch.models.common.loss import HungarianMatcher, SetCriterion  # noqa: E402
+from py123d_detection.torch.models.common.util import normalize_bbox  # noqa: E402
 
 NUM_CLASSES = 3
 CODE_SIZE = 10

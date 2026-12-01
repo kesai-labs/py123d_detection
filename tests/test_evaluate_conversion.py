@@ -14,7 +14,7 @@ pytest.importorskip("torch", reason="the torch branch needs torch")
 #: Needs the torch extra; see the `torch` marker in pyproject.toml.
 pytestmark = pytest.mark.torch
 
-from py123detection.torch.evaluate import as_eval_boxes, frame_token, to_global  # noqa: E402
+from py123d_detection.torch.evaluate import as_eval_boxes, frame_token, to_global  # noqa: E402
 
 
 def pose(yaw: float = 0.0, translation=(0.0, 0.0, 0.0)) -> np.ndarray:

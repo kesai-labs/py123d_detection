@@ -14,8 +14,8 @@ py123det-export-mmcv export \
 ```
 
 ```python
-from py123detection import Source
-from py123detection.mmcv.export import export_to_mmdet3d
+from py123d_detection import Source
+from py123d_detection.mmcv.export import export_to_mmdet3d
 
 report = export_to_mmdet3d(
     Source(data_root="/data/py123d", splits=["nuscenes-mini_train"]),
@@ -29,8 +29,8 @@ print(report.summary())
 Both files must be written with the same settings, so build the config once.
 
 ```python
-from py123detection import Source
-from py123detection.mmcv.export import ExportConfig, export_to_mmdet3d
+from py123d_detection import Source
+from py123d_detection.mmcv.export import ExportConfig, export_to_mmdet3d
 
 config = ExportConfig()
 
@@ -93,8 +93,8 @@ new export against a reference converter.
 ## Merge datasets into one pickle
 
 ```python
-from py123detection import Source, get_taxonomy
-from py123detection.mmcv.export import ExportConfig, export_to_mmdet3d
+from py123d_detection import Source, get_taxonomy
+from py123d_detection.mmcv.export import ExportConfig, export_to_mmdet3d
 
 export_to_mmdet3d(
     [Source(splits=["nuscenes_train"]),

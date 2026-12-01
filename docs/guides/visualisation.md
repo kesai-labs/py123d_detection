@@ -11,7 +11,7 @@ Everything reads the `predictions.jsonl` that `py123det-eval` writes beside each
 so none of it needs a checkpoint or a GPU. Install the extra first:
 
 ```bash
-pip install -e "py123detection[viz]"
+pip install -e "py123d_detection[viz]"
 ```
 
 ## From above
@@ -101,8 +101,8 @@ python tools/capture_viewer.py .../predictions.jsonl --split nuscenes_val -o doc
 The rendering is ordinary functions, so a notebook or a script can use them directly:
 
 ```python
-from py123detection.torch.predictions import read_predictions
-from py123detection.torch.visualize import render_bev, render_camera
+from py123d_detection.torch.predictions import read_predictions
+from py123d_detection.torch.visualize import render_bev, render_camera
 
 for frame in read_predictions("eval/nuscenes/predictions.jsonl"):
     figure = render_bev(frame, score_threshold=0.4)
@@ -116,8 +116,8 @@ assuming they share a resolution, because Argoverse 2's do not.
 The conversion into py123d's own types is public too:
 
 ```python
-from py123detection.core.taxonomy import get_taxonomy
-from py123detection.torch.visualize import add_to_viser, frames_by_token, tokens_in_order, to_detections
+from py123d_detection.core.taxonomy import get_taxonomy
+from py123d_detection.torch.visualize import add_to_viser, frames_by_token, tokens_in_order, to_detections
 
 taxonomy = get_taxonomy("general_3cls")
 frames = frames_by_token("eval/nuscenes/predictions.jsonl")

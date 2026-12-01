@@ -13,7 +13,7 @@ torch = pytest.importorskip("torch", reason="the torch branch needs torch")
 #: Needs the torch extra; see the `torch` marker in pyproject.toml.
 pytestmark = pytest.mark.torch
 
-from py123detection.torch.data.collate import collate_rigs  # noqa: E402
+from py123d_detection.torch.data.collate import collate_rigs  # noqa: E402
 
 
 def sample(num_cameras: int, num_boxes: int = 3, height: int = 8, width: int = 16):

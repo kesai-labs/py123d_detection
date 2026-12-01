@@ -2,7 +2,7 @@
 
 ``tools/freeze_dataset_golden.py`` recorded the legacy ``DatasetNuScenesFormat`` output on real
 123D logs. These tests rebuild the same configurations with
-:class:`~py123detection.torch.data.Py123DDetectionDataset` and compare.
+:class:`~py123d_detection.torch.data.Py123DDetectionDataset` and compare.
 
 Some differences are intended, a bug fixed or a class order changed, and
 :data:`tests.golden.configs.EXPECTED_DIFFERENCES` names each one with its reason. The comparison
@@ -34,9 +34,9 @@ from tests.golden.configs import (
 
 torch = pytest.importorskip("torch", reason="the torch branch needs torch")
 
-from py123detection.core.sources import Source  # noqa: E402
-from py123detection.core.taxonomy import get_taxonomy  # noqa: E402
-from py123detection.torch.data import (  # noqa: E402
+from py123d_detection.core.sources import Source  # noqa: E402
+from py123d_detection.core.taxonomy import get_taxonomy  # noqa: E402
+from py123d_detection.torch.data import (  # noqa: E402
     Augmentation,
     BevTransform,
     BoxFilters,
@@ -46,8 +46,8 @@ from py123detection.torch.data import (  # noqa: E402
     ImageTransform,
     Py123DDetectionDataset,
 )
-from py123detection.torch.data.rigs import PREPROCESSING  # noqa: E402
-from py123detection.torch.models import multiview  # noqa: E402
+from py123d_detection.torch.data.rigs import PREPROCESSING  # noqa: E402
+from py123d_detection.torch.models import multiview  # noqa: E402
 
 IMAGENET_MEAN = np.asarray(multiview.IMAGENET_MEAN, dtype=np.float32)
 IMAGENET_STD = np.asarray(multiview.IMAGENET_STD, dtype=np.float32)
@@ -262,7 +262,7 @@ def test_frame_count_matches(golden: Dict[str, Any]) -> None:
 
 
 def test_box_columns_are_documented() -> None:
-    from py123detection.torch.data import BOX_COLUMNS
+    from py123d_detection.torch.data import BOX_COLUMNS
 
     assert BOX_COLUMNS == ("x", "y", "z", "w", "l", "h", "yaw", "vx", "vy")
     assert len(BOX_COLUMNS) == 9

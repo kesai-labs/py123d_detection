@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from py123detection.mmcv.export.writer import (
+from py123d_detection.mmcv.export.writer import (
     PortabilityError,
     build_metadata,
     dump_infos,
@@ -23,7 +23,7 @@ from py123detection.mmcv.export.writer import (
     to_portable_arrays,
     validate_portable,
 )
-from py123detection.mmcv.plugin import rebuild_arrays
+from py123d_detection.mmcv.plugin import rebuild_arrays
 
 
 class _Colour(Enum):
@@ -127,7 +127,7 @@ def test_dump_writes_a_loadable_payload(tmp_path: Path) -> None:
     assert count == 1
     assert loaded_metadata["class_names"] == ["car"]
     assert loaded_metadata["array_format"] == "numpy"
-    assert loaded_metadata["format"] == "py123detection.mmdet3d_infos.v1"
+    assert loaded_metadata["format"] == "py123d_detection.mmdet3d_infos.v1"
 
 
 def test_numpy_format_references_only_numpy(tmp_path: Path) -> None:

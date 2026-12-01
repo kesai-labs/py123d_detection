@@ -3,7 +3,7 @@ requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "py123detection"
+name = "py123d_detection"
 version = "0.1.0"
 description = "123D toolkit for 3D multi-view object detection: export 123D datasets for the mmcv/mmdetection3d ecosystem, or train PETR and BEVFormer on them directly."
 readme = "README.md"
@@ -28,7 +28,7 @@ dependencies = [
 # --- mmcv export branch -----------------------------------------------------
 # The exporter itself needs only the base dependencies: py123d and numpy.
 # The nuScenes devkit. Needed to rebuild native dataset tokens (e.g. nuScenes sample tokens),
-# and by py123detection.core.evaluation, which scores with the devkit's own algo.py.
+# and by py123d_detection.core.evaluation, which scores with the devkit's own algo.py.
 nuscenes = ["nuscenes-devkit"]
 # Only needed for `image_mode=extract` (writing embedded images back out to disk).
 images = ["opencv-python"]
@@ -50,7 +50,7 @@ torch = [
 ]
 
 # --- rendering ---------------------------------------------------------------
-# `py123det-viz` and py123detection.torch.visualize. Kept out of `torch` so a training environment
+# `py123det-viz` and py123d_detection.torch.visualize. Kept out of `torch` so a training environment
 # does not pull a plotting stack; cv2 already comes with `torch` and `images`.
 viz = [
     # 3.8 is where matplotlib gained NumPy 2 support. Anything older raises on `np.Inf` inside
@@ -75,21 +75,21 @@ docs = [
 
 [project.scripts]
 # mmcv export branch: base install is enough.
-py123det-export-mmcv = "py123detection.mmcv.export.cli:main"
+py123det-export-mmcv = "py123d_detection.mmcv.export.cli:main"
 # torch branch: both need the `torch` extra.
-py123det-train = "py123detection.torch.train:main"
-py123det-eval = "py123detection.torch.evaluate:main"
+py123det-train = "py123d_detection.torch.train:main"
+py123det-eval = "py123d_detection.torch.evaluate:main"
 # rendering: needs the `viz` extra as well.
-py123det-viz = "py123detection.torch.visualize.cli:main"
+py123det-viz = "py123d_detection.torch.visualize.cli:main"
 # the interactive viewer: py123d's own, with the run's predictions added as one element.
-py123det-view = "py123detection.torch.visualize.viewer:main"
+py123det-view = "py123d_detection.torch.visualize.viewer:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-py123detection = ["py.typed"]
-"py123detection.torch" = ["conf/**/*.yaml"]
+py123d_detection = ["py.typed"]
+"py123d_detection.torch" = ["conf/**/*.yaml"]
 
 [tool.ruff]
 line-length = 120

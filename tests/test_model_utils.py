@@ -17,13 +17,13 @@ torch = pytest.importorskip("torch", reason="the torch branch needs torch")
 #: Needs the torch extra; see the `torch` marker in pyproject.toml.
 pytestmark = pytest.mark.torch
 
-from py123detection.torch.models.bevformer.utils import (  # noqa: E402
+from py123d_detection.torch.models.bevformer.utils import (  # noqa: E402
     create_3d_reference_points,
     create_bev_grid,
     project_3d_to_cameras,
 )
-from py123detection.torch.models.common.grid_mask import GridMask  # noqa: E402
-from py123detection.torch.models.common.util import (  # noqa: E402
+from py123d_detection.torch.models.common.grid_mask import GridMask  # noqa: E402
+from py123d_detection.torch.models.common.util import (  # noqa: E402
     denormalize_bbox,
     inverse_sigmoid,
     normalize_bbox,
@@ -303,6 +303,6 @@ class TestGridMask:
             for line in path.read_text().splitlines()
             if "set_prob" in line and "def set_prob" not in line
         ]
-        assert callers == ["py123detection/torch/models/multiview.py"], (
+        assert callers == ["py123d_detection/torch/models/multiview.py"], (
             f"set_prob is called from {callers}; the ramp belongs in on_train_epoch_start alone"
         )

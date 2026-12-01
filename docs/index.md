@@ -1,11 +1,11 @@
-# py123detection
+# py123d_detection
 
 Camera-based 3D object detection on [123D](https://kesai.eu/py123d/) data.
 
 The package is two halves that share a data model, a taxonomy and an evaluation metric. Pick the
 one that matches the stack you are already in.
 
-## Export to mmdetection3d — `py123detection.mmcv`
+## Export to mmdetection3d — `py123d_detection.mmcv`
 
 Writes the `info` pickle mmdet3d reads, so existing PETR, StreamPETR, BEVDet and CoIn3D configs
 train on any 123D dataset, or several at once, unchanged. The exporter itself needs no mmcv; only
@@ -13,7 +13,7 @@ the environment that trains does.
 
 Start at [Quick start](quickstart.md).
 
-## Train without mmcv — `py123detection.torch`
+## Train without mmcv — `py123d_detection.torch`
 
 Reads 123D logs straight into PyTorch. PETR and BEVFormer on Lightning and Hydra, no mmcv
 anywhere. Ported from the thesis these numbers come from, and held to it by frozen fixtures.
@@ -45,7 +45,7 @@ flowchart TD
 
     NATIVE --> PKLA["<b>info pickle</b>"]
     CONV --> LOGS["<b>123D logs</b><br/>Arrow tables, one schema<br/>for every dataset"]
-    LOGS --> EXPORT["<b>py123detection exporter</b><br/><code>py123det-export-mmcv</code><br/><i>one converter, every dataset</i>"]
+    LOGS --> EXPORT["<b>py123d_detection exporter</b><br/><code>py123det-export-mmcv</code><br/><i>one converter, every dataset</i>"]
     EXPORT --> PKLB["<b>info pickle</b>"]
 
     PKLA --> CFG["mmdet3d config<br/><code>ann_file=...</code>"]
@@ -69,10 +69,10 @@ flowchart TD
     LOGS["<b>123D logs</b>"] --> SRC
 
     subgraph EXPORTENV ["conversion environment: py123d + numpy"]
-        SRC["<b>Source</b><br/><code>py123detection</code><br/>which logs, which splits,<br/>what frame rate"]
-        TAX["<b>Taxonomy</b><br/><code>py123detection</code><br/>123D labels to class names<br/><i>presets: nuscenes_detection_10cls,<br/>general_3cls, coin3d_3cls, ...</i>"]
-        CONF["<b>ExportConfig</b><br/><code>py123detection.mmcv.export</code><br/>cameras, reference frame, box layout,<br/>sweeps, velocity, tokens, paths"]
-        RUN["<b>export_to_mmdet3d()</b><br/><code>py123detection.mmcv.export</code>"]
+        SRC["<b>Source</b><br/><code>py123d_detection</code><br/>which logs, which splits,<br/>what frame rate"]
+        TAX["<b>Taxonomy</b><br/><code>py123d_detection</code><br/>123D labels to class names<br/><i>presets: nuscenes_detection_10cls,<br/>general_3cls, coin3d_3cls, ...</i>"]
+        CONF["<b>ExportConfig</b><br/><code>py123d_detection.mmcv.export</code><br/>cameras, reference frame, box layout,<br/>sweeps, velocity, tokens, paths"]
+        RUN["<b>export_to_mmdet3d()</b><br/><code>py123d_detection.mmcv.export</code>"]
         REP["<b>ExportReport</b><br/>frame / box / class counts,<br/>skips, warnings"]
 
         SRC --> RUN
@@ -85,7 +85,7 @@ flowchart TD
 
     subgraph TRAINENV ["training environment: mmcv / mmdet3d"]
         STOCK["<b>NuScenesDataset</b><br/>stock mmdet3d,<br/>nothing to install"]
-        PLUG["<b>Py123DNuScenesDataset</b><br/><code>py123detection.mmcv.plugin</code><br/>portable arrays, taxonomy classes,<br/>evaluation without a nuScenes DB"]
+        PLUG["<b>Py123DNuScenesDataset</b><br/><code>py123d_detection.mmcv.plugin</code><br/>portable arrays, taxonomy classes,<br/>evaluation without a nuScenes DB"]
     end
 
     PKL --> STOCK

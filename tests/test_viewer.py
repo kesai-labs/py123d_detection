@@ -16,8 +16,8 @@ pytest.importorskip("viser", reason="py123d's viewer needs viser")
 
 pytestmark = pytest.mark.torch
 
-from py123detection.torch.predictions import FramePrediction  # noqa: E402
-from py123detection.torch.visualize.viewer import (  # noqa: E402
+from py123d_detection.torch.predictions import FramePrediction  # noqa: E402
+from py123d_detection.torch.visualize.viewer import (  # noqa: E402
     PredictionsElement,
     build_parser,
     check_alignment,
@@ -127,11 +127,11 @@ class TestWhichBoxesAreDrawn:
     def test_ground_truth_is_off_until_asked_for(self):
         item, server = element({0: frame(count=2, scores=[0.9, 0.9], truth=3)})
         item.update(0)
-        assert [call["name"] for call in server.scene.calls] == ["py123detection/predictions"]
+        assert [call["name"] for call in server.scene.calls] == ["py123d_detection/predictions"]
 
         server.gui.controls["Filtered ground truth"].value = True
         item.update(0)
-        assert "py123detection/filtered_ground_truth" in [call["name"] for call in server.scene.calls]
+        assert "py123d_detection/filtered_ground_truth" in [call["name"] for call in server.scene.calls]
 
     def test_hiding_the_element_leaves_nothing_visible(self):
         item, server = element()
@@ -199,7 +199,7 @@ class Scene:
 
 class TestReadingTheFile:
     def test_frames_are_grouped_by_scene_and_keyed_by_iteration(self, tmp_path):
-        from py123detection.torch.predictions import PredictionWriter
+        from py123d_detection.torch.predictions import PredictionWriter
 
         path = tmp_path / "predictions.jsonl"
         with PredictionWriter(path) as writer:

@@ -8,13 +8,13 @@ import sys
 import types
 from html import escape
 
-import py123detection
+import py123d_detection
 
 # -- Project information -----------------------------------------------------
 
-project = "py123detection"
+project = "py123d_detection"
 copyright = "2026"
-release = py123detection.__version__
+release = py123d_detection.__version__
 version = release
 
 # -- General configuration ---------------------------------------------------
@@ -65,8 +65,8 @@ autodoc_preserve_defaults = True
 
 # Dataclass signatures (``ExportConfig``) and module constants (``TAXONOMIES``) still show defaults
 # by repr, and a Taxonomy's generated repr runs to ~1500 characters. Shorten it for the docs only.
-if py123detection.HAS_EXPORT_SIDE:
-    from py123detection.core.taxonomy import Taxonomy
+if py123d_detection.HAS_EXPORT_SIDE:
+    from py123d_detection.core.taxonomy import Taxonomy
 
     Taxonomy.__repr__ = lambda self: f"Taxonomy(name={self.name!r})"
 
@@ -90,7 +90,7 @@ intersphinx_mapping = {
 # -- Options for HTML output -------------------------------------------------
 
 html_theme = "furo"
-html_title = f"py123detection {release}"
+html_title = f"py123d_detection {release}"
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
 

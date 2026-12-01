@@ -22,4 +22,4 @@ first is still faster than finding out from a red tick.
 
 The 28 `integration` tests are deselected by default because they need a nuScenes tree and its 123D
 conversion side by side. Run them with `pytest -m integration` if you change anything under
-`src/py123detection/mmcv/export/`.
+`src/py123d_detection/mmcv/export/`.

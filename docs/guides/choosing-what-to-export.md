@@ -89,8 +89,8 @@ the primary's orientation and velocity, and a secondary that pairs with nothing 
 ### Writing one
 
 ```python
-from py123detection import Taxonomy
-from py123detection.core.taxonomy import VOID
+from py123d_detection import Taxonomy
+from py123d_detection.core.taxonomy import VOID
 
 ROAD_USERS = Taxonomy(
     name="road_users_2cls",
@@ -113,4 +113,4 @@ Taxonomy(name="typo", class_names=("vehicle",), default_map={"VEHICLE": "vehicle
 ```
 
 To ship it as a `--taxonomy` choice, add it to `TAXONOMIES` in
-`py123detection/core/taxonomy.py`, with the semantics in its docstring.
+`py123d_detection/core/taxonomy.py`, with the semantics in its docstring.

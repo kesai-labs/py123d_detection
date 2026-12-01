@@ -25,8 +25,8 @@ Set class_names in your mmdet3d config to:
 Same thing from Python:
 
 ```python
-from py123detection import Source
-from py123detection.mmcv.export import export_to_mmdet3d
+from py123d_detection import Source
+from py123d_detection.mmcv.export import export_to_mmdet3d
 
 report = export_to_mmdet3d(
     Source(data_root="/data/py123d", splits=["nuscenes-mini_train"], sample_rate_hz=2.0),
@@ -50,7 +50,7 @@ data = dict(
 ```
 
 Nothing else changes: the pickle *is* the nuScenes info schema. See
-{py:mod}`schema.py <py123detection.mmcv.export.schema>` for the field-by-field description.
+{py:mod}`schema.py <py123d_detection.mmcv.export.schema>` for the field-by-field description.
 
 Next: [choosing what to export](guides/choosing-what-to-export.md) for splits, frame rates and
 classes, [examples](examples.md) for the other common commands, or

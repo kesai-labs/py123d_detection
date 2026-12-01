@@ -14,7 +14,7 @@ py123det-train experiment=nuscenes
 ```
 
 That is the whole command. What it did is all in
-[`src/py123detection/torch/conf/`](https://github.com/gwb092/py123detection/tree/main/src/py123detection/torch/conf).
+[`src/py123d_detection/torch/conf/`](https://github.com/kesai-labs/py123d_detection/tree/main/src/py123d_detection/torch/conf).
 
 ## What you can change
 
@@ -64,7 +64,7 @@ and has been drifting since, which the final number alone cannot say.
 Weights do not cross between the two branches. A model trained through the export branch sees a
 nuScenes rig in mmdetection3d's camera order, this branch presents the same six cameras in the
 thesis's order, and anything with per-camera parameters (BEVFormer's `camera_embedding=bevformer`)
-has learned one of them. Both orders are named in `py123detection.core.cameras`, which says why
+has learned one of them. Both orders are named in `py123d_detection.core.cameras`, which says why
 neither can be changed.
 :::
 
@@ -320,10 +320,10 @@ is host memory to spare, lower it when the workers are what runs out of memory.
 Nothing above is required. The dataset is an ordinary `torch.utils.data.Dataset`:
 
 ```python
-from py123detection import Source
-from py123detection.core.taxonomy import get_taxonomy
-from py123detection.torch.data import Augmentation, ImagePipeline, Py123DDetectionDataset
-from py123detection.torch.data.rigs import get_rig
+from py123d_detection import Source
+from py123d_detection.core.taxonomy import get_taxonomy
+from py123d_detection.torch.data import Augmentation, ImagePipeline, Py123DDetectionDataset
+from py123d_detection.torch.data.rigs import get_rig
 
 dataset = Py123DDetectionDataset(
     source=Source(splits=["nuscenes_train"], sample_rate_hz=2.0),

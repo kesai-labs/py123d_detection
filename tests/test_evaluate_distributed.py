@@ -35,15 +35,15 @@ sys.path.insert(0, str(REPO / "tools"))
 
 from freeze_evaluation_golden import CLASS_NAMES, CLASS_RANGE, fixed_frames  # noqa: E402
 
-from py123detection.torch.evaluate import (  # noqa: E402
+from py123d_detection.torch.evaluate import (  # noqa: E402
     FramePredictionWriter,
     frame_from_prediction,
     frame_token,
     score_predictions,
     to_global,
 )
-from py123detection.torch.models.base import Detector3D  # noqa: E402
-from py123detection.torch.predictions import (  # noqa: E402
+from py123d_detection.torch.models.base import Detector3D  # noqa: E402
+from py123d_detection.torch.predictions import (  # noqa: E402
     FramePrediction,
     PredictionWriter,
     merge_rank_files,

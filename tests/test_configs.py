@@ -18,9 +18,9 @@ pytestmark = pytest.mark.torch
 
 from hydra import compose, initialize_config_dir  # noqa: E402
 
-from py123detection.core.taxonomy import TAXONOMIES  # noqa: E402
+from py123d_detection.core.taxonomy import TAXONOMIES  # noqa: E402
 
-CONF = Path(__file__).resolve().parents[1] / "src" / "py123detection" / "torch" / "conf"
+CONF = Path(__file__).resolve().parents[1] / "src" / "py123d_detection" / "torch" / "conf"
 
 
 def group(name: str) -> List[str]:
@@ -75,8 +75,8 @@ def test_extra_checkpoints_are_opt_in_and_inside_the_run(trainer: str, tmp_path)
     This also pins where they land: the run's own ``checkpoints/``, beside the best-three, rather
     than a directory of their own that a later tool would have to know about.
     """
-    from py123detection.torch.callbacks import SaveEpochCheckpoints
-    from py123detection.torch.train import build_callbacks
+    from py123d_detection.torch.callbacks import SaveEpochCheckpoints
+    from py123d_detection.torch.train import build_callbacks
 
     cfg = composed([f"trainer={trainer}", f"paths.work_dir={tmp_path}"])
     assert not cfg.trainer.get("save_epoch_checkpoints")
@@ -103,7 +103,7 @@ def test_every_dataloader_setting_reaches_the_data_module() -> None:
     """
     import inspect
 
-    from py123detection.torch.data import Py123DDataModule
+    from py123d_detection.torch.data import Py123DDataModule
 
     cfg = composed([])
     accepted = set(inspect.signature(Py123DDataModule).parameters)

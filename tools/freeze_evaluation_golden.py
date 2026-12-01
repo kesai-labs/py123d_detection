@@ -1,6 +1,6 @@
 """Freeze the evaluation path's numbers before it is reworked.
 
-Run this *before* changing anything under ``py123detection.torch.evaluate``::
+Run this *before* changing anything under ``py123d_detection.torch.evaluate``::
 
     ../envs/modern/bin/python tools/freeze_evaluation_golden.py --out tests/golden/evaluation_golden.json
 
@@ -42,7 +42,7 @@ CLASS_NAMES = ["vehicle", "pedestrian", "bicycle"]
 CLASS_RANGE = {"vehicle": 50.0, "pedestrian": 40.0, "bicycle": 40.0}
 DATASETS = ["nuscenes", "av2", "wod"]
 
-#: Columns of a decoded box, matching ``py123detection.torch.evaluate``.
+#: Columns of a decoded box, matching ``py123d_detection.torch.evaluate``.
 BOX_COLUMNS = 9
 YAW = 6
 
@@ -124,8 +124,8 @@ def fixed_frames() -> List[Dict[str, Any]]:
 
 def score(frames: List[Dict[str, Any]], output_dir: str = None) -> Dict[str, Any]:
     """Score one set of frames exactly as ``torch.evaluate`` does today."""
-    from py123detection.core.evaluation import evaluate
-    from py123detection.torch.evaluate import as_eval_boxes, to_global
+    from py123d_detection.core.evaluation import evaluate
+    from py123d_detection.torch.evaluate import as_eval_boxes, to_global
 
     ground_truth: Dict[str, Any] = {}
     predictions: Dict[str, Any] = {}
@@ -191,7 +191,7 @@ def main() -> int:
         "datasets": DATASETS,
         "empty_every": EMPTY_EVERY,
         "note": (
-            "Frozen from py123detection.torch.evaluate before the per-dataset and streaming rework. "
+            "Frozen from py123d_detection.torch.evaluate before the per-dataset and streaming rework. "
             "all_frames keeps empty-ground-truth frames (evaluation.score_empty_frames=true); "
             "nonempty_only drops them, which is today's default. per_dataset is the reference the "
             "new per-dataset path must reproduce."
