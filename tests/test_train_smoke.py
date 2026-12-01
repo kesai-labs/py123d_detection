@@ -25,7 +25,7 @@ pytestmark = pytest.mark.torch
 
 import lightning as L  # noqa: E402
 
-from py123detection.torch.models import PETR  # noqa: E402
+from py123d_detection.torch.models import PETR  # noqa: E402
 
 SEED = 20261108
 #: Small but structurally real: the backbone stride is 16, so both sides stay divisible by it.

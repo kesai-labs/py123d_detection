@@ -1,8 +1,8 @@
 """The deprecated import paths, which nothing checked.
 
-``py123detection.taxonomy`` and friends moved under ``core``, and ``mmcv_export`` / ``mmcv_plugin``
+``py123d_detection.taxonomy`` and friends moved under ``core``, and ``mmcv_export`` / ``mmcv_plugin``
 under ``mmcv``. The old names still resolve so an mmdet3d config pinned to
-``plugin_dir = "py123detection/mmcv_plugin/"`` keeps working — and until now no test imported a
+``plugin_dir = "py123d_detection/mmcv_plugin/"`` keeps working — and until now no test imported a
 single old path, so nothing would have noticed them breaking.
 
 The property that matters is not that the names resolve but that they resolve to the *same module
@@ -42,10 +42,10 @@ SUBMODULES = {
 
 
 def _import(name: str):
-    """Import ``py123detection.<name>`` with the deprecation warning suppressed."""
+    """Import ``py123d_detection.<name>`` with the deprecation warning suppressed."""
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", DeprecationWarning)
-        return importlib.import_module(f"py123detection.{name}")
+        return importlib.import_module(f"py123d_detection.{name}")
 
 
 @pytest.mark.parametrize("old", sorted(MOVED))
@@ -61,7 +61,7 @@ def test_the_old_name_is_the_same_module_object_as_the_new_one(old, new):
     two classes registered under one name.
     """
     assert _import(old) is _import(new)
-    assert sys.modules[f"py123detection.{old}"] is sys.modules[f"py123detection.{new}"]
+    assert sys.modules[f"py123d_detection.{old}"] is sys.modules[f"py123d_detection.{new}"]
 
 
 @pytest.mark.parametrize(
@@ -69,10 +69,10 @@ def test_the_old_name_is_the_same_module_object_as_the_new_one(old, new):
     [(old, sub) for old, subs in sorted(SUBMODULES.items()) for sub in subs],
 )
 def test_an_aliased_submodule_resolves_to_the_cached_module(old, sub):
-    """``from py123detection.mmcv_export.writer import ...`` must not re-execute the file."""
+    """``from py123d_detection.mmcv_export.writer import ...`` must not re-execute the file."""
     _import(old)  # aliasing the package is what registers its submodules
     new = MOVED[old]
-    assert sys.modules[f"py123detection.{old}.{sub}"] is _import(f"{new}.{sub}")
+    assert sys.modules[f"py123d_detection.{old}.{sub}"] is _import(f"{new}.{sub}")
 
 
 @pytest.mark.parametrize("old,new", sorted(MOVED.items()))
@@ -85,27 +85,27 @@ def test_aliasing_warns_and_names_both_paths(old, new):
     aliasing exists to avoid. ``alias`` is safe to call again because ``import_module`` returns the
     cached module rather than running the file.
     """
-    from py123detection._compat import alias
+    from py123d_detection._compat import alias
 
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         module = alias(old, new, SUBMODULES.get(old, ()))
 
-    assert module is sys.modules[f"py123detection.{new}"], "alias re-executed the module"
+    assert module is sys.modules[f"py123d_detection.{new}"], "alias re-executed the module"
     messages = [str(entry.message) for entry in caught if entry.category is DeprecationWarning]
-    assert messages, f"py123detection.{old} moved without saying so"
+    assert messages, f"py123d_detection.{old} moved without saying so"
     assert any(old in message and new in message for message in messages), messages
 
 
 def test_a_name_reached_through_the_old_path_is_the_same_object():
     """What a caller actually depends on: the class, not the module."""
-    from py123detection.core.taxonomy import Taxonomy
+    from py123d_detection.core.taxonomy import Taxonomy
 
     assert _import("taxonomy").Taxonomy is Taxonomy
 
 
 def test_the_shim_republishes_the_public_names():
-    """``from py123detection.mmcv_export import export_to_mmdet3d`` is the documented spelling."""
+    """``from py123d_detection.mmcv_export import export_to_mmdet3d`` is the documented spelling."""
     shim = _import("mmcv_export")
     new = _import("mmcv.export")
     for name in getattr(new, "__all__", []):

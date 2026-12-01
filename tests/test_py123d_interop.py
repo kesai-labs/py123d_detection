@@ -20,14 +20,14 @@ import pytest
 
 pytest.importorskip("py123d", reason="the conversion targets py123d's types")
 
-#: Needs the torch extra: FramePrediction lives under py123detection.torch.
+#: Needs the torch extra: FramePrediction lives under py123d_detection.torch.
 pytest.importorskip("torch", reason="the torch branch needs torch")
 pytestmark = pytest.mark.torch
 
-from py123detection.core.taxonomy import get_taxonomy  # noqa: E402
-from py123detection.torch.predictions import FramePrediction  # noqa: E402
-from py123detection.torch.visualize.boxes import corners as our_corners  # noqa: E402
-from py123detection.torch.visualize.py123d_interop import (  # noqa: E402
+from py123d_detection.core.taxonomy import get_taxonomy  # noqa: E402
+from py123d_detection.torch.predictions import FramePrediction  # noqa: E402
+from py123d_detection.torch.visualize.boxes import corners as our_corners  # noqa: E402
+from py123d_detection.torch.visualize.py123d_interop import (  # noqa: E402
     frames_by_token,
     label_lookup,
     to_box_array,
@@ -130,8 +130,8 @@ class TestLabels:
                  "default_123d"]
     )
     def test_a_coarse_taxonomy_maps_completely(self, name):
-        from py123detection.core.taxonomy import get_taxonomy as lookup_taxonomy
-        from py123detection.torch.visualize.py123d_interop import unmapped_classes
+        from py123d_detection.core.taxonomy import get_taxonomy as lookup_taxonomy
+        from py123d_detection.torch.visualize.py123d_interop import unmapped_classes
 
         assert unmapped_classes(lookup_taxonomy(name)) == []
 
@@ -146,8 +146,8 @@ class TestLabels:
         ``nuscenes_detection_10cls`` loses everything because it is built from ``native_map``,
         which does not name py123d labels at all. The boxes still draw; they lose their colour.
         """
-        from py123detection.core.taxonomy import get_taxonomy as lookup_taxonomy
-        from py123detection.torch.visualize.py123d_interop import unmapped_classes
+        from py123d_detection.core.taxonomy import get_taxonomy as lookup_taxonomy
+        from py123d_detection.torch.visualize.py123d_interop import unmapped_classes
 
         taxonomy = lookup_taxonomy(name)
         missing = set(unmapped_classes(taxonomy))
@@ -158,8 +158,8 @@ class TestLabels:
 
         from py123d.datatypes.detections import DefaultBoxDetectionLabel
 
-        import py123detection.torch.visualize.py123d_interop as interop
-        from py123detection.core.taxonomy import get_taxonomy as lookup_taxonomy
+        import py123d_detection.torch.visualize.py123d_interop as interop
+        from py123d_detection.core.taxonomy import get_taxonomy as lookup_taxonomy
 
         interop._WARNED.clear()
         taxonomy = lookup_taxonomy("nuscenes_detection_10cls")
@@ -177,8 +177,8 @@ class TestLabels:
     def test_the_warning_is_not_repeated_for_every_frame(self, caplog):
         import logging
 
-        import py123detection.torch.visualize.py123d_interop as interop
-        from py123detection.core.taxonomy import get_taxonomy as lookup_taxonomy
+        import py123d_detection.torch.visualize.py123d_interop as interop
+        from py123d_detection.core.taxonomy import get_taxonomy as lookup_taxonomy
 
         interop._WARNED.clear()
         taxonomy = lookup_taxonomy("mixed_8cls")
@@ -275,7 +275,7 @@ class StubServer:
 
 class TestViserOverlay:
     def test_it_asks_the_server_for_the_right_shape_of_line_segments(self):
-        from py123detection.torch.visualize.py123d_interop import add_to_viser
+        from py123d_detection.torch.visualize.py123d_interop import add_to_viser
 
         server = StubServer()
         handle = add_to_viser(server, frame(4), score_threshold=0.0)
@@ -287,7 +287,7 @@ class TestViserOverlay:
         assert call["width"] == 3.0
 
     def test_the_threshold_reaches_the_overlay(self):
-        from py123detection.torch.visualize.py123d_interop import add_to_viser
+        from py123d_detection.torch.visualize.py123d_interop import add_to_viser
 
         server = StubServer()
         add_to_viser(server, frame(5, scores=[0.9, 0.8, 0.2, 0.1, 0.05]), score_threshold=0.5)
@@ -296,7 +296,7 @@ class TestViserOverlay:
 
 class TestFrameIndex:
     def test_frames_are_indexed_by_token(self, tmp_path):
-        from py123detection.torch.predictions import PredictionWriter
+        from py123d_detection.torch.predictions import PredictionWriter
 
         path = tmp_path / "p.jsonl"
         with PredictionWriter(path) as writer:

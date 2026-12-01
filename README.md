@@ -1,4 +1,4 @@
-# py123detection
+# py123d_detection
 
 A 123D toolkit for 3D multi-view object detection.
 
@@ -6,10 +6,10 @@ Two branches share the 123D data model.
 
 **mmcv export** turns any 123D dataset into the `info` pickle the mmcv / mmdetection3d ecosystem
 reads, so existing PETR / StreamPETR / BEVDet configs train on 123D data unchanged. It lives in
-`py123detection.mmcv.export`, with `py123detection.mmcv.plugin` on the training side.
+`py123d_detection.mmcv.export`, with `py123d_detection.mmcv.plugin` on the training side.
 
 **modern stack** reads 123D logs straight into PyTorch and trains PETR or BEVFormer with no mmcv
-anywhere. It lives in `py123detection.torch`.
+anywhere. It lives in `py123d_detection.torch`.
 
 123D already normalizes a dozen driving datasets into one schema. mmdetection3d reads exactly one
 format, the nuScenes `info` pickle, and every camera-based detector built on it (PETR, StreamPETR,
@@ -28,7 +28,7 @@ flowchart TD
 
     NATIVE --> PKLA["<b>info pickle</b>"]
     CONV --> LOGS["<b>123D logs</b><br/>Arrow tables, one schema<br/>for every dataset"]
-    LOGS --> EXPORT["<b>py123detection exporter</b><br/><code>py123det-export-mmcv</code><br/><i>one converter, every dataset</i>"]
+    LOGS --> EXPORT["<b>py123d_detection exporter</b><br/><code>py123det-export-mmcv</code><br/><i>one converter, every dataset</i>"]
     EXPORT --> PKLB["<b>info pickle</b>"]
 
     PKLA --> CFG["mmdet3d config<br/><code>ann_file=...</code>"]
@@ -47,9 +47,9 @@ The two pickles are interchangeable. That claim is measured, not asserted: see
 ## Install
 
 ```bash
-pip install -e py123detection
-pip install -e "py123detection[nuscenes]"   # restore native nuScenes sample tokens
-pip install -e "py123detection[images]"     # re-encode images when extracting MP4-backed logs
+pip install -e py123d_detection
+pip install -e "py123d_detection[nuscenes]"   # restore native nuScenes sample tokens
+pip install -e "py123d_detection[images]"     # re-encode images when extracting MP4-backed logs
 ```
 
 The exporter needs py123d and numpy, not mmcv, mmdet3d or torch.
@@ -62,8 +62,8 @@ py123det-export-mmcv export --split nuscenes-mini_train --out /data/nuscenes/py1
 ```
 
 ```python
-from py123detection import Source
-from py123detection.mmcv.export import export_to_mmdet3d
+from py123d_detection import Source
+from py123d_detection.mmcv.export import export_to_mmdet3d
 
 report = export_to_mmdet3d(
     Source(data_root="/data/py123d", splits=["nuscenes-mini_train"], sample_rate_hz=2.0),
@@ -97,7 +97,7 @@ can be overridden on the command line. See [Training without mmcv](docs/guides/t
 
 ## Documentation
 
-Build the site with `pip install -e "py123detection[docs]"` and
+Build the site with `pip install -e "py123d_detection[docs]"` and
 `sphinx-build -b html docs docs/_build/html`. The Markdown pages also read fine on GitHub:
 
 - [Install](docs/installation.md) and [Quick start](docs/quickstart.md)

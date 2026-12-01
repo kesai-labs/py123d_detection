@@ -18,9 +18,9 @@ torch = pytest.importorskip("torch", reason="the torch branch needs torch")
 #: Needs the torch extra; see the `torch` marker in pyproject.toml.
 pytestmark = pytest.mark.torch
 
-from py123detection.core.sources import Source  # noqa: E402
-from py123detection.core.taxonomy import get_taxonomy  # noqa: E402
-from py123detection.torch.data import (  # noqa: E402
+from py123d_detection.core.sources import Source  # noqa: E402
+from py123d_detection.core.taxonomy import get_taxonomy  # noqa: E402
+from py123d_detection.torch.data import (  # noqa: E402
     Augmentation,
     BevTransform,
     BoxFilters,
@@ -33,9 +33,9 @@ from py123detection.torch.data import (  # noqa: E402
     Py123DDetectionDataset,
     collate_rigs,
 )
-from py123detection.torch.data.cameras import decode_factor  # noqa: E402
-from py123detection.torch.data.datamodule import _init_worker  # noqa: E402
-from py123detection.torch.models.multiview import IMAGENET_MEAN, IMAGENET_STD, MultiViewDetector  # noqa: E402
+from py123d_detection.torch.data.cameras import decode_factor  # noqa: E402
+from py123d_detection.torch.data.datamodule import _init_worker  # noqa: E402
+from py123d_detection.torch.models.multiview import IMAGENET_MEAN, IMAGENET_STD, MultiViewDetector  # noqa: E402
 from tests.fakes import MARKER, FakeCamera, FakeScene, look_along, marker_centroid  # noqa: E402
 
 
@@ -244,7 +244,7 @@ class TestDataset:
         dataset = fake_dataset(augment=Augmentation())
         before = dataset.draw()
         info = SimpleNamespace(dataset=torch.utils.data.ConcatDataset([dataset]), seed=12345)
-        monkeypatch.setattr("py123detection.torch.data.datamodule.get_worker_info", lambda: info)
+        monkeypatch.setattr("py123d_detection.torch.data.datamodule.get_worker_info", lambda: info)
 
         _init_worker(0, rank=3)
         reseeded = dataset.draw()
@@ -254,7 +254,7 @@ class TestDataset:
 
     def test_prefetch_factor_reaches_the_loader_and_is_dropped_without_workers(self) -> None:
         """torch refuses a prefetch_factor when there are no workers to prefetch in."""
-        from py123detection.torch.data import Py123DDataModule
+        from py123d_detection.torch.data import Py123DDataModule
 
         dataset = fake_dataset()
         module = Py123DDataModule(train=[dataset], num_workers=2, prefetch_factor=7)
@@ -292,7 +292,7 @@ class TestBuildFromConfig:
     @staticmethod
     def built(monkeypatch, overrides):
         pytest.importorskip("hydra", reason="the torch branch needs hydra")
-        from py123detection.torch import build
+        from py123d_detection.torch import build
         from tests.test_configs import composed
 
         captured = []
@@ -345,7 +345,7 @@ class TestLidarPointCache:
         return log
 
     def test_a_strided_scene_reads_the_right_sync_row(self, tmp_path) -> None:
-        from py123detection.core.lidar_points import LidarPointCounts
+        from py123d_detection.core.lidar_points import LidarPointCounts
 
         rows = [{"car": row, "bus": 10 * row} for row in range(12)]
         split, log_name = self.write_log(tmp_path, rows)
@@ -358,7 +358,7 @@ class TestLidarPointCache:
         assert counts.for_frame(scene, 3) == {"car": 11, "bus": 110}
 
     def test_a_log_without_a_cache_keeps_its_own_counts(self, tmp_path, caplog) -> None:
-        from py123detection.core.lidar_points import LidarPointCounts
+        from py123d_detection.core.lidar_points import LidarPointCounts
 
         scene = SimpleNamespace(
             log_metadata=SimpleNamespace(split="s", log_name="missing"),

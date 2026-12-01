@@ -37,8 +37,8 @@ from freeze_evaluation_golden import (  # noqa: E402
     score,
 )
 
-from py123detection.core.evaluation import EvalBox  # noqa: E402
-from py123detection.torch.evaluate import (  # noqa: E402
+from py123d_detection.core.evaluation import EvalBox  # noqa: E402
+from py123d_detection.torch.evaluate import (  # noqa: E402
     YAW,
     as_eval_boxes,
     score_frames,
@@ -46,7 +46,7 @@ from py123detection.torch.evaluate import (  # noqa: E402
     to_global,
     top_scoring,
 )
-from py123detection.torch.predictions import (  # noqa: E402
+from py123d_detection.torch.predictions import (  # noqa: E402
     FramePrediction,
     PredictionWriter,
     frames_for,

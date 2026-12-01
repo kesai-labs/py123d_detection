@@ -1,7 +1,7 @@
 {
   "all_frames": {
     "evaluation": {
-      "mode": "py123detection.self_contained",
+      "mode": "py123d_detection.self_contained",
       "num_frames": 32,
       "tp_metrics": [
         "trans_err",
@@ -47,7 +47,7 @@
   },
   "nonempty_only": {
     "evaluation": {
-      "mode": "py123detection.self_contained",
+      "mode": "py123d_detection.self_contained",
       "num_frames": 24,
       "tp_metrics": [
         "trans_err",
@@ -71,11 +71,11 @@
       "vel_err": 0.10021609
     }
   },
-  "note": "Frozen from py123detection.torch.evaluate before the per-dataset and streaming rework. all_frames keeps empty-ground-truth frames (evaluation.score_empty_frames=true); nonempty_only drops them, which is today's default. per_dataset is the reference the new per-dataset path must reproduce.",
+  "note": "Frozen from py123d_detection.torch.evaluate before the per-dataset and streaming rework. all_frames keeps empty-ground-truth frames (evaluation.score_empty_frames=true); nonempty_only drops them, which is today's default. per_dataset is the reference the new per-dataset path must reproduce.",
   "per_dataset": {
     "av2": {
       "evaluation": {
-        "mode": "py123detection.self_contained",
+        "mode": "py123d_detection.self_contained",
         "num_frames": 6,
         "tp_metrics": [
           "trans_err",
@@ -101,7 +101,7 @@
     },
     "nuscenes": {
       "evaluation": {
-        "mode": "py123detection.self_contained",
+        "mode": "py123d_detection.self_contained",
         "num_frames": 12,
         "tp_metrics": [
           "trans_err",
@@ -127,7 +127,7 @@
     },
     "wod": {
       "evaluation": {
-        "mode": "py123detection.self_contained",
+        "mode": "py123d_detection.self_contained",
         "num_frames": 6,
         "tp_metrics": [
           "trans_err",

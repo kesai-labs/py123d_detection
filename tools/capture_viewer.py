@@ -29,7 +29,7 @@ import numpy as np
 from py123d.geometry.geometry_index import PoseSE3Index
 from py123d.visualization.viser.viser_config import ViserConfig
 
-from py123detection.torch.visualize.viewer import (
+from py123d_detection.torch.visualize.viewer import (
     FramePrediction,
     PredictionsElement,
     PredictionViewer,
@@ -158,7 +158,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     config = ViserConfig()
     config.server.host = args.host
     config.server.port = args.port
-    config.server.label = "py123detection · capture"
+    config.server.label = "py123d_detection · capture"
 
     handback: Dict[str, Any] = {}
     # The viewer never returns, so it runs here and the capturing happens on the main thread.

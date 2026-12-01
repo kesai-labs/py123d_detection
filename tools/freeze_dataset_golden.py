@@ -60,7 +60,7 @@ def build_legacy_dataset(config: Dict[str, Any]):
     """A ``DatasetNuScenesFormat`` matching one neutral configuration."""
     from thesis.py123d_plugin.torch_integration.dataset_nuscenes_format import DatasetNuScenesFormat
 
-    from py123detection.core.sources import Source
+    from py123d_detection.core.sources import Source
 
     scenes = Source(data_root=DATA_ROOT, **config["source"]).load_scenes()
 

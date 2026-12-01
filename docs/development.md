@@ -3,7 +3,7 @@
 ## Layout
 
 ```
-src/py123detection/
+src/py123d_detection/
   core/                      shared by both branches; needs py123d and numpy, nothing else
     sources.py               Source: a 123D data root + splits -> scenes, with sampling
     taxonomy.py              Taxonomy + presets: 123D labels -> class names
@@ -104,7 +104,7 @@ there means the code moved, which is exactly what the fixtures exist to catch.
 ## Building the docs
 
 ```bash
-pip install -e "py123detection[docs]"
+pip install -e "py123d_detection[docs]"
 sphinx-build -b dirhtml docs docs/_build              # one-off build, same builder as CI
 sphinx-autobuild --builder dirhtml docs docs/_build --port 8000   # live-reloading preview
 ```
@@ -112,7 +112,7 @@ sphinx-autobuild --builder dirhtml docs docs/_build --port 8000   # live-reloadi
 The API pages import the package, so build in an environment that has py123d. mmcv, mmdet3d and
 torch are mocked (`autodoc_mock_imports` in `docs/conf.py`), so the training-side classes are
 documented without them. The [CLI reference](cli.md) is generated from
-`py123detection.mmcv.export.cli.build_parser`, so new flags show up without editing the docs.
+`py123d_detection.mmcv.export.cli.build_parser`, so new flags show up without editing the docs.
 
 ### Serving a build locally
 

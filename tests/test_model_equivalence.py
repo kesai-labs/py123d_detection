@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from freeze_model_golden import MODEL_KWARGS, SEED, fixed_batch, summarise_tensor  # noqa: E402
 
-from py123detection.torch.models import PETR  # noqa: E402
+from py123d_detection.torch.models import PETR  # noqa: E402
 
 FIXTURE = Path(__file__).parent / "golden" / "model_golden.json"
 

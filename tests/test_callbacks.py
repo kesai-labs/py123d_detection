@@ -18,7 +18,7 @@ pytest.importorskip("lightning", reason="the torch branch needs lightning")
 #: Needs the torch extra; see the `torch` marker in pyproject.toml.
 pytestmark = pytest.mark.torch
 
-from py123detection.torch.callbacks import SaveEpochCheckpoints  # noqa: E402
+from py123d_detection.torch.callbacks import SaveEpochCheckpoints  # noqa: E402
 
 
 class FakeTrainer:

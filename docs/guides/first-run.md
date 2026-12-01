@@ -5,7 +5,7 @@ Train a detector, score it, look at what it found. Four commands, no mmcv.
 ## Install
 
 ```bash
-pip install -e "py123detection[torch,images]"
+pip install -e "py123d_detection[torch,images]"
 export PY123D_DATA_ROOT=/data/py123d
 ```
 

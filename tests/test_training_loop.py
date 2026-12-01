@@ -13,7 +13,7 @@ torch = pytest.importorskip("torch", reason="the torch branch needs torch")
 #: Needs the torch extra; see the `torch` marker in pyproject.toml.
 pytestmark = pytest.mark.torch
 
-from py123detection.torch.models.base import Detector3D  # noqa: E402
+from py123d_detection.torch.models.base import Detector3D  # noqa: E402
 
 
 class StubHead(torch.nn.Module):
@@ -215,19 +215,19 @@ class TestResume:
         )
 
     def test_nothing_to_resume_from_by_default(self, tmp_path) -> None:
-        from py123detection.torch.train import resume_from
+        from py123d_detection.torch.train import resume_from
 
         assert resume_from(self.cfg(tmp_path, None)) is None
 
     def test_last_starts_from_scratch_on_the_first_attempt(self, tmp_path) -> None:
         """The same command has to work before there is a checkpoint, or the first attempt of
         every requeued job fails on a missing file."""
-        from py123detection.torch.train import resume_from
+        from py123d_detection.torch.train import resume_from
 
         assert resume_from(self.cfg(tmp_path, "last")) is None
 
     def test_last_finds_the_run_s_own_checkpoint(self, tmp_path) -> None:
-        from py123detection.torch.train import resume_from
+        from py123d_detection.torch.train import resume_from
 
         checkpoint = tmp_path / "petr_nuscenes_10cls" / "checkpoints" / "last.ckpt"
         checkpoint.parent.mkdir(parents=True)
@@ -236,14 +236,14 @@ class TestResume:
         assert resume_from(self.cfg(tmp_path, "last")) == str(checkpoint)
 
     def test_an_explicit_path_is_passed_through(self, tmp_path) -> None:
-        from py123detection.torch.train import resume_from
+        from py123d_detection.torch.train import resume_from
 
         assert resume_from(self.cfg(tmp_path, "/data/other_run/epoch=05.ckpt")) == "/data/other_run/epoch=05.ckpt"
 
     def test_a_preemption_save_outranks_last_ckpt(self, tmp_path) -> None:
         """It is newer. Lightning writes it when SLURM pre-empts the job, mid-epoch, while
         ``last.ckpt`` is from the end of the previous epoch."""
-        from py123detection.torch.train import resume_from
+        from py123d_detection.torch.train import resume_from
 
         run = tmp_path / "petr_nuscenes_10cls"
         (run / "checkpoints").mkdir(parents=True)
@@ -254,7 +254,7 @@ class TestResume:
 
     def test_the_newest_preemption_save_wins(self, tmp_path) -> None:
         """A job requeued twice has two of them, and 10 sorts before 9 as text."""
-        from py123detection.torch.train import resume_from
+        from py123d_detection.torch.train import resume_from
 
         run = tmp_path / "petr_nuscenes_10cls"
         run.mkdir(parents=True)
@@ -265,7 +265,7 @@ class TestResume:
 
     def test_a_preemption_save_of_another_run_is_not_picked_up(self, tmp_path) -> None:
         """Which is why the trainer's default_root_dir is the run's directory, not work_dir."""
-        from py123detection.torch.train import resume_from
+        from py123d_detection.torch.train import resume_from
 
         (tmp_path / "hpc_ckpt_7.ckpt").touch()
         (tmp_path / "bevformer_nuscenes_10cls").mkdir()
@@ -287,7 +287,7 @@ class TestLearningRateSchedule:
         return 1e-3 + 0.5 * (1.0 - 1e-3) * (1.0 + math.cos(math.pi * progress))
 
     def test_it_is_the_thesis_schedule(self) -> None:
-        from py123detection.torch.models.base import petr_schedule
+        from py123d_detection.torch.models.base import petr_schedule
 
         for step in (0, 1, 250, 499, 500, 4111, 4112, 9000, 24671):
             assert petr_schedule(step, steps_per_epoch=4112, max_epochs=6) == pytest.approx(
@@ -295,7 +295,7 @@ class TestLearningRateSchedule:
             ), step
 
     def test_the_rate_is_constant_within_an_epoch_and_ends_at_the_floor(self) -> None:
-        from py123detection.torch.models.base import petr_schedule
+        from py123d_detection.torch.models.base import petr_schedule
 
         assert petr_schedule(1000, 1000, 6) == petr_schedule(1999, 1000, 6)
         assert petr_schedule(1000, 1000, 6) > petr_schedule(2000, 1000, 6)
