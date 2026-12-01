@@ -1,0 +1,17 @@
+py123d\_detection.torch.models
+==============================
+
+.. automodule:: py123d_detection.torch.models
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   base
+   bevformer
+   common
+   multiview
+   petr

@@ -1,0 +1,21 @@
+py123d\_detection.torch.data
+============================
+
+.. automodule:: py123d_detection.torch.data
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   augment
+   boxes
+   cameras
+   collate
+   datamodule
+   dataset
+   frames
+   images
+   rigs

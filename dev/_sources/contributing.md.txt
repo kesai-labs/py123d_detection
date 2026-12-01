@@ -8,8 +8,8 @@ code follows. For where the modules live and what each one does, see
 ## Setting up
 
 ```bash
-git clone https://github.com/Irish-77/py123detection.git
-cd py123detection
+git clone https://github.com/kesai-labs/py123d_detection.git
+cd py123d_detection
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 ```
@@ -32,8 +32,8 @@ Add the extras for the part you are touching:
 | `docs` | sphinx, furo, myst-parser, ... | editing anything under `docs/`, or a docstring you want to see rendered |
 | `nuscenes` | nuscenes-devkit | working on native nuScenes token restoration |
 | `images` | opencv-python | working on `image_mode=extract` |
-| `torch` | torch, torchvision, lightning, hydra, nuscenes-devkit, ... | anything under `py123detection.torch`; install it in its own environment |
-| `viz` | matplotlib (>= 3.8), opencv-python | `py123det-viz` and `py123detection.torch.visualize` |
+| `torch` | torch, torchvision, lightning, hydra, nuscenes-devkit, ... | anything under `py123d_detection.torch`; install it in its own environment |
+| `viz` | matplotlib (>= 3.8), opencv-python | `py123det-viz` and `py123d_detection.torch.visualize` |
 
 One environment caveat is worth knowing before you debug a confusing pickle failure. If your
 conversion environment is on numpy 2, the pickles it writes will not load under the numpy 1 that
@@ -76,7 +76,7 @@ pytest -m integration
 They export a pickle, build the reference pickle on the fly with
 `tools/reference_nuscenes_converter.py` (a port of the converter mmdetection3d and StreamPETR ship)
 and compare the two field by field. That comparison is the project's central claim, so run it if you
-change anything under `src/py123detection/mmcv/export/`, and say in the pull request whether it
+change anything under `src/py123d_detection/mmcv/export/`, and say in the pull request whether it
 still holds. [Validation](validation.md) describes what it checks and the two differences that are
 expected.
 

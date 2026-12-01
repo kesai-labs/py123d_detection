@@ -1,0 +1,16 @@
+py123d\_detection.torch.build
+=============================
+
+.. automodule:: py123d_detection.torch.build
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      build_augmentation
+      build_datasets
+      build_filters
+      build_images
+      build_model
+   

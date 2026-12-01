@@ -1,0 +1,21 @@
+py123d\_detection.core
+======================
+
+.. automodule:: py123d_detection.core
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   annotations
+   cameras
+   evaluation
+   geometry
+   lidar_points
+   sources
+   taxonomy
+   velocity
+   visibility

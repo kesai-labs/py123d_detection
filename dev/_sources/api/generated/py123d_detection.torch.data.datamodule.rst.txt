@@ -1,0 +1,12 @@
+py123d\_detection.torch.data.datamodule
+=======================================
+
+.. automodule:: py123d_detection.torch.data.datamodule
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Py123DDataModule
+   

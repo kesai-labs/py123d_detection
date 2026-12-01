@@ -1,0 +1,13 @@
+py123d\_detection.torch.visualize.frame
+=======================================
+
+.. automodule:: py123d_detection.torch.visualize.frame
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      render_frame
+      save_frame
+   

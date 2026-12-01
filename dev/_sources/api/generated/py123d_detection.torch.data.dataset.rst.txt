@@ -1,0 +1,18 @@
+py123d\_detection.torch.data.dataset
+====================================
+
+.. automodule:: py123d_detection.torch.data.dataset
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      assemble
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Py123DDetectionDataset
+   

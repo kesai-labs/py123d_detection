@@ -1,0 +1,19 @@
+py123d\_detection.torch.models.bevformer
+========================================
+
+.. automodule:: py123d_detection.torch.models.bevformer
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   camera_embedding
+   deformable_attention
+   detector
+   encoder
+   head
+   spatial_cross_attention
+   utils

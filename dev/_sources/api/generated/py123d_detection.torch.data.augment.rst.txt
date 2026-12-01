@@ -1,0 +1,14 @@
+py123d\_detection.torch.data.augment
+====================================
+
+.. automodule:: py123d_detection.torch.data.augment
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Augmentation
+      BevTransform
+      Draw
+   

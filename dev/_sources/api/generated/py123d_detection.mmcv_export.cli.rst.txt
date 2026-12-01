@@ -1,0 +1,13 @@
+py123d\_detection.mmcv\_export.cli
+==================================
+
+.. automodule:: py123d_detection.mmcv_export.cli
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      build_parser
+      main
+   

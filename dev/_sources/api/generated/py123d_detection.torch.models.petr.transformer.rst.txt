@@ -1,0 +1,15 @@
+py123d\_detection.torch.models.petr.transformer
+===============================================
+
+.. automodule:: py123d_detection.torch.models.petr.transformer
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      PETRMultiheadAttention
+      PETRTransformer
+      PETRTransformerDecoder
+      PETRTransformerDecoderLayer
+   

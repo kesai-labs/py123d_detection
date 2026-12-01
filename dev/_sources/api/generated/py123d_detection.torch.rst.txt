@@ -1,0 +1,21 @@
+py123d\_detection.torch
+=======================
+
+.. automodule:: py123d_detection.torch
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   build
+   callbacks
+   conf
+   data
+   evaluate
+   models
+   predictions
+   train
+   visualize

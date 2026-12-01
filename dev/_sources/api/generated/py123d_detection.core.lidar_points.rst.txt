@@ -1,0 +1,12 @@
+py123d\_detection.core.lidar\_points
+====================================
+
+.. automodule:: py123d_detection.core.lidar_points
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      LidarPointCounts
+   

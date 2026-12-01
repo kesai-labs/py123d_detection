@@ -1,0 +1,12 @@
+py123d\_detection.torch.models.petr.head
+========================================
+
+.. automodule:: py123d_detection.torch.models.petr.head
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      PETRHead
+   

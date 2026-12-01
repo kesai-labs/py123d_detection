@@ -1,0 +1,12 @@
+py123d\_detection.mmcv.export.schema
+====================================
+
+.. automodule:: py123d_detection.mmcv.export.schema
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      validate_info
+   

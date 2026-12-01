@@ -1,0 +1,21 @@
+py123d\_detection.mmcv.export.sensors
+=====================================
+
+.. automodule:: py123d_detection.mmcv.export.sensors
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      PathStyle
+      SensorMode
+      SensorResolver
+      SensorResolverConfig
+   
+   .. rubric:: Exceptions
+
+   .. autosummary::
+   
+      SensorExtractionError
+   

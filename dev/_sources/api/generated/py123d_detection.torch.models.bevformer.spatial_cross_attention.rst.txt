@@ -1,0 +1,12 @@
+py123d\_detection.torch.models.bevformer.spatial\_cross\_attention
+==================================================================
+
+.. automodule:: py123d_detection.torch.models.bevformer.spatial_cross_attention
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      SpatialCrossAttention
+   

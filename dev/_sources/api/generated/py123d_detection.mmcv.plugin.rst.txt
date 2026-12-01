@@ -1,0 +1,14 @@
+py123d\_detection.mmcv.plugin
+=============================
+
+.. automodule:: py123d_detection.mmcv.plugin
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   dataset
+   evaluation
