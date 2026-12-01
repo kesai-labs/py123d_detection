@@ -156,7 +156,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Preview of branch <code>dev</code> at <code>bfe7efb</code> &mdash; <a href="https://kesai-labs.github.io/py123d_detection/">go to the main docs</a> 
+     Preview of branch <code>dev</code> at <code>103172a</code> &mdash; <a href="https://kesai-labs.github.io/py123d_detection/">go to the main docs</a> 
   </aside>
 </div>
 
@@ -410,7 +410,7 @@ when the numbering cannot fit the scene, this says so instead of drawing somethi
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#py123detection.torch.visualize.viewer.PREDICTION_COLOUR" title="py123detection.torch.visualize.viewer.PREDICTION_COLOUR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PREDICTION_COLOUR</span></code></a></p></td>
-<td><p>Predictions, in the same red the still renderers use.</p></td>
+<td><p>Predictions, dodgerblue, the colour the still renderers give them.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#py123detection.torch.visualize.viewer.TRUTH_COLOUR" title="py123detection.torch.visualize.viewer.TRUTH_COLOUR"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TRUTH_COLOUR</span></code></a></p></td>
 <td><p>Ground truth as this package filtered it, which is not always what the scene itself shows.</p></td>
@@ -455,14 +455,16 @@ when the numbering cannot fit the scene, this says so instead of drawing somethi
 </div>
 <dl class="py data">
 <dt class="sig sig-object py" id="py123detection.torch.visualize.viewer.PREDICTION_COLOUR">
-<span class="sig-prename descclassname"><span class="pre">py123detection.torch.visualize.viewer.</span></span><span class="sig-name descname"><span class="pre">PREDICTION_COLOUR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(214,</span> <span class="pre">39,</span> <span class="pre">40)</span></span><a class="headerlink" href="#py123detection.torch.visualize.viewer.PREDICTION_COLOUR" title="Link to this definition">¶</a></dt>
-<dd><p>Predictions, in the same red the still renderers use.</p>
+<span class="sig-prename descclassname"><span class="pre">py123detection.torch.visualize.viewer.</span></span><span class="sig-name descname"><span class="pre">PREDICTION_COLOUR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(30,</span> <span class="pre">144,</span> <span class="pre">255)</span></span><a class="headerlink" href="#py123detection.torch.visualize.viewer.PREDICTION_COLOUR" title="Link to this definition">¶</a></dt>
+<dd><p>Predictions, dodgerblue, the colour the still renderers give them.</p>
 </dd></dl>
 
 <dl class="py data">
 <dt class="sig sig-object py" id="py123detection.torch.visualize.viewer.TRUTH_COLOUR">
-<span class="sig-prename descclassname"><span class="pre">py123detection.torch.visualize.viewer.</span></span><span class="sig-name descname"><span class="pre">TRUTH_COLOUR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(90,</span> <span class="pre">90,</span> <span class="pre">90)</span></span><a class="headerlink" href="#py123detection.torch.visualize.viewer.TRUTH_COLOUR" title="Link to this definition">¶</a></dt>
-<dd><p>Ground truth as this package filtered it, which is not always what the scene itself shows.</p>
+<span class="sig-prename descclassname"><span class="pre">py123detection.torch.visualize.viewer.</span></span><span class="sig-name descname"><span class="pre">TRUTH_COLOUR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(255,</span> <span class="pre">140,</span> <span class="pre">0)</span></span><a class="headerlink" href="#py123detection.torch.visualize.viewer.TRUTH_COLOUR" title="Link to this definition">¶</a></dt>
+<dd><p>Ground truth as this package filtered it, which is not always what the scene itself shows.
+Darkorange, again as in the still renderers. The grey this used to be read as nothing against
+the viewer’s dark scene, so the overlay looked broken rather than empty.</p>
 </dd></dl>
 
 <dl class="py class">

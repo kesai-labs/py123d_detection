@@ -156,7 +156,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Preview of branch <code>dev</code> at <code>bfe7efb</code> &mdash; <a href="https://kesai-labs.github.io/py123d_detection/">go to the main docs</a> 
+     Preview of branch <code>dev</code> at <code>103172a</code> &mdash; <a href="https://kesai-labs.github.io/py123d_detection/">go to the main docs</a> 
   </aside>
 </div>
 
@@ -403,8 +403,10 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
 training-side plugin imports mmdet3d lazily, inside the one module that needs it. So <strong>you do not
 need a working mmdet3d installation to work on most of this codebase</strong>, which is deliberate: a
 mmcv/mmdet3d environment is pinned to Python 3.8 and sometimes painful to build.</p>
-<p>Concretely, 255 of the 584 unit tests run with nothing but <code class="docutils literal notranslate"><span class="pre">[dev]</span></code> installed, and <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-m</span> <span class="pre">&quot;not</span> <span class="pre">torch&quot;</span></code> selects exactly those. The rest need the <code class="docutils literal notranslate"><span class="pre">torch</span></code> extra. CI runs both selections as separate
-jobs, so neither can quietly stop working.</p>
+<p>Concretely, 287 of the 616 unit tests run without torch, and <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-m</span> <span class="pre">&quot;not</span> <span class="pre">torch&quot;</span></code> selects
+exactly those. The rest need the <code class="docutils literal notranslate"><span class="pre">torch</span></code> extra. CI runs both selections as separate jobs, so
+neither can quietly stop working, and its export job installs <code class="docutils literal notranslate"><span class="pre">[dev,nuscenes]</span></code>: the devkit is part
+of the export side, since <code class="docutils literal notranslate"><span class="pre">core.evaluation</span></code> scores with it, and it pulls no torch.</p>
 <p>Add the extras for the part you are touching:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
