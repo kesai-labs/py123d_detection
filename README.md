@@ -1,6 +1,12 @@
-# py123d_detection
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/_static/123D_detection_logo_transparent_white.svg" width="500">
+    <source media="(prefers-color-scheme: light)" srcset="docs/_static/123D_detection_logo_transparent_black.svg" width="500">
+    <img alt="py123d_detection" src="docs/_static/123D_detection_logo_transparent_black.svg" width="500">
+  </picture>
+</h1>
 
-A 123D toolkit for 3D multi-view object detection.
+<p align="center"><b>123D toolkit for 3D multi-view object detection.</b></p>
 
 Two branches share the 123D data model.
 
