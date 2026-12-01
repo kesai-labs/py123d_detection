@@ -1,0 +1,12 @@
+py123d\_detection.torch.callbacks
+=================================
+
+.. automodule:: py123d_detection.torch.callbacks
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      SaveEpochCheckpoints
+   

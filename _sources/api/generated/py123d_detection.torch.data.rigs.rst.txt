@@ -1,0 +1,26 @@
+py123d\_detection.torch.data.rigs
+=================================
+
+.. automodule:: py123d_detection.torch.data.rigs
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      PREPROCESSING
+      RIGS
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      get_rig
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      CameraPreprocessing
+      CameraRig
+   

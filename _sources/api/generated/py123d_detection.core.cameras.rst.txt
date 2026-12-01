@@ -1,0 +1,13 @@
+py123d\_detection.core.cameras
+==============================
+
+.. automodule:: py123d_detection.core.cameras
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      MMDET3D_NUSCENES_ORDER
+      THESIS_NUSCENES_ORDER
+   

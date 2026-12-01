@@ -60,7 +60,7 @@ nuScenes class names (§8). It is a default-level taxonomy plus qualified except
 boxes (`BICYCLIST`, `MOTORCYCLIST`, `WHEELED_RIDER`) are dropped, since nuScenes has no rider
 class and so neither does CoIn3D. The rider is part of the two-wheeler box.
 
-To add one, append a `Taxonomy(...)` to `py123detection/core/taxonomy.py` and register it in
+To add one, append a `Taxonomy(...)` to `py123d_detection/core/taxonomy.py` and register it in
 `TAXONOMIES`. It then becomes a `--taxonomy` choice. Put the semantics in its docstring, which is
 what a reviewer reads.
 
@@ -81,7 +81,7 @@ difference of the global box centre over the neighbouring annotations of the sam
 log's native rate. It goes one-sided at track ends, and to zero without a neighbour within
 `--velocity-max-dt` (default 0.25 s). That is the nuScenes devkit's `box_velocity` rule, so the
 result is what mmdetection3d would have written had the dataset been nuScenes. The rule is
-specified in `py123detection/core/velocity.py` precisely so a reference converter can reproduce it.
+specified in `py123d_detection/core/velocity.py` precisely so a reference converter can reproduce it.
 
 ## 6. Box layout: `--box-layout`
 
@@ -117,7 +117,7 @@ A diff needs two independent implementations. For nuScenes the second one was mm
 converter. For a dataset without one, write a reference converter from the raw files.
 `tools/reference_av2_converter.py` is the template:
 
-* read the raw tables directly (feather / JSON), with no 123D and no py123detection imports;
+* read the raw tables directly (feather / JSON), with no 123D and no py123d_detection imports;
 * implement the same conventions the export is configured with (frame selection, sync rule,
   reference frame, velocity rule, class map, tokens, box layout), each one documented in the module
   docstring so a reviewer can check both sides against one description;
@@ -140,7 +140,7 @@ Two 123D-side issues surfaced this way on AV2 and are worth knowing about.
 
 ## 9. Training side
 
-`py123detection.mmcv.plugin.Py123DNuScenesDataset` reads any export and adds three things to
+`py123d_detection.mmcv.plugin.Py123DNuScenesDataset` reads any export and adds three things to
 mmdetection3d's `NuScenesDataset`:
 
 * `get_data_info` also returns `intrinsics`, `extrinsics` (lidar-to-camera) and `img_timestamp`,
@@ -163,12 +163,12 @@ One constraint. The devkit's `DetectionBox` asserts that class names are nuScene
 taxonomy meant for this evaluator has to spell its classes with them, which is exactly why CoIn3D
 did.
 
-The training environment does not need py123d. `import py123detection` degrades to
-`HAS_EXPORT_SIDE = False` and `py123detection.mmcv.plugin` keeps working. Put
-`py123detection/src` on `PYTHONPATH` and add to the config:
+The training environment does not need py123d. `import py123d_detection` degrades to
+`HAS_EXPORT_SIDE = False` and `py123d_detection.mmcv.plugin` keeps working. Put
+`py123d_detection/src` on `PYTHONPATH` and add to the config:
 
 ```python
-custom_imports = dict(imports=['py123detection.mmcv.plugin'], allow_failed_imports=False)
+custom_imports = dict(imports=['py123d_detection.mmcv.plugin'], allow_failed_imports=False)
 dataset_type = 'Py123DNuScenesDataset'
 ```
 

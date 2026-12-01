@@ -1,0 +1,22 @@
+﻿py123d\_detection
+=================
+
+.. automodule:: py123d_detection
+
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   annotations
+   core
+   geometry
+   mmcv
+   mmcv_export
+   mmcv_plugin
+   sources
+   taxonomy
+   torch
+   velocity

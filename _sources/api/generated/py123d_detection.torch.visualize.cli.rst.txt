@@ -1,0 +1,13 @@
+py123d\_detection.torch.visualize.cli
+=====================================
+
+.. automodule:: py123d_detection.torch.visualize.cli
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      build_parser
+      main
+   

@@ -1,0 +1,6 @@
+py123d\_detection.torch.conf
+============================
+
+.. automodule:: py123d_detection.torch.conf
+
+   

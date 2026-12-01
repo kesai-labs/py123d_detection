@@ -1,0 +1,12 @@
+py123d\_detection.torch.models.bevformer.detector
+=================================================
+
+.. automodule:: py123d_detection.torch.models.bevformer.detector
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      BEVFormer
+   

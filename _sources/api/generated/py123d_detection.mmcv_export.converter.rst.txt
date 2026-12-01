@@ -1,0 +1,20 @@
+py123d\_detection.mmcv\_export.converter
+========================================
+
+.. automodule:: py123d_detection.mmcv_export.converter
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      DEFAULT_CAMERA_ORDER
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ExportConfig
+      ExportStats
+      MMDet3DConverter
+   

@@ -1,0 +1,12 @@
+py123d\_detection.sources
+=========================
+
+.. automodule:: py123d_detection.sources
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Source
+   

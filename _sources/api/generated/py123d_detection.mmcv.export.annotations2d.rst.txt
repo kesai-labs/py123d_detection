@@ -1,0 +1,18 @@
+py123d\_detection.mmcv.export.annotations2d
+===========================================
+
+.. automodule:: py123d_detection.mmcv.export.annotations2d
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      project_records_to_camera
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Camera2DAnnotations
+   

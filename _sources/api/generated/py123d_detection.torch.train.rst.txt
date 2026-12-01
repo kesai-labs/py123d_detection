@@ -1,0 +1,17 @@
+py123d\_detection.torch.train
+=============================
+
+.. automodule:: py123d_detection.torch.train
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      build_callbacks
+      build_data
+      build_logger
+      main
+      preemption_checkpoint
+      resume_from
+   

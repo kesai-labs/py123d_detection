@@ -5,7 +5,7 @@ metadata and first frame, and `token-map` dumps nuScenes sample tokens. This pag
 the argument parser, so it always matches the installed version.
 
 ```{argparse}
-:module: py123detection.mmcv.export.cli
+:module: py123d_detection.mmcv.export.cli
 :func: build_parser
 :prog: py123det-export-mmcv
 ```
@@ -15,7 +15,7 @@ the argument parser, so it always matches the installed version.
 Rendering a run's predictions. See [Looking at what the model found](guides/visualisation.md).
 
 ```{argparse}
-:module: py123detection.torch.visualize.cli
+:module: py123d_detection.torch.visualize.cli
 :func: build_parser
 :prog: py123det-viz
 ```
@@ -26,7 +26,7 @@ The same predictions in py123d's interactive viewer. See
 [Looking at what the model found](guides/visualisation.md).
 
 ```{argparse}
-:module: py123detection.torch.visualize.viewer
+:module: py123d_detection.torch.visualize.viewer
 :func: build_parser
 :prog: py123det-view
 ```

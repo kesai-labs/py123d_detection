@@ -1,0 +1,12 @@
+py123d\_detection.torch.models.petr.positional\_encoding
+========================================================
+
+.. automodule:: py123d_detection.torch.models.petr.positional_encoding
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      SinePositionalEncoding3D
+   
